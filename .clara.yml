@@ -1,0 +1,9 @@
+# Clara: the Jira project of this repository, the specs it must respect,
+# and what Clara may write in Confluence (none | read-only | reports | living-doc).
+jira: JUN
+confluence:
+  space: JUNIPER
+  write: living-doc
+  specs:
+    - page: "Booking policy"
+      paths: ['src/**']
