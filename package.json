@@ -1,0 +1,6 @@
+{
+  "name": "juniper-backoffice",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": { "test": "node --test test/", "start": "node src/server.js" }
+}
