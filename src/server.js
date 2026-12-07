@@ -9,7 +9,7 @@ function send(res, status, body) {
 
 const server = http.createServer(async (req, res) => {
   const memberId = req.headers['x-member-id'];
-  if (!memberId) return send(res, 401, { error: 'Missing member' });
+  if (!memberId) return send(res, 401, { error: 'Missing X-Member-Id header' });
   try {
     if (req.method === 'GET' && req.url === '/bookings') return send(res, 200, listBookings(memberId));
     if (req.method === 'POST' && req.url === '/bookings') {
@@ -19,7 +19,7 @@ const server = http.createServer(async (req, res) => {
     }
     const cancel = req.method === 'DELETE' && req.url.match(/^\/bookings\/(\w+)$/);
     if (cancel) return send(res, 200, cancelBooking(memberId, cancel[1]));
-    return send(res, 404, { error: 'Not found' });
+    return send(res, 404, { error: `No route for ${req.method} ${req.url}` });
   } catch (e) {
     if (e instanceof BookingError) return send(res, e.status, { error: e.message });
     return send(res, 500, { error: 'Unexpected error' });
