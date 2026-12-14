@@ -1,6 +1,7 @@
 const { listAll } = require('./bookings');
 
 const REMINDER_HOUR = 18; // the evening before the booking
+const sent = new Set(); // booking ids already reminded (one e-mail per booking)
 
 /** Bookings that need a reminder e-mail now: they start tomorrow, it is 18:00, not cancelled. */
 function remindersDue(now = new Date()) {
@@ -8,7 +9,7 @@ function remindersDue(now = new Date()) {
   const tomorrow = new Date(now);
   tomorrow.setDate(now.getDate() + 1);
   return listAll().filter(
-    (b) => !b.cancelled && b.start.toDateString() === tomorrow.toDateString()
+    (b) => !b.cancelled && !sent.has(b.id) && b.start.toDateString() === tomorrow.toDateString()
   );
 }
 
@@ -26,7 +27,10 @@ function reminderEmail(booking, baseUrl = 'https://juniper.house') {
 
 async function sendReminders(mailer, now = new Date()) {
   const due = remindersDue(now);
-  for (const b of due) await mailer.send(reminderEmail(b));
+  for (const b of due) {
+    await mailer.send(reminderEmail(b));
+    sent.add(b.id);
+  }
   return due.length;
 }
 
