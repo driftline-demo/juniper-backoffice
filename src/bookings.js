@@ -32,8 +32,12 @@ function createBooking({ memberId, roomId, start, end, credits = 1 }, now = new 
   return booking;
 }
 
+function listAll() {
+  return [...bookings.values()];
+}
+
 function listBookings(memberId) {
   return [...bookings.values()].filter((b) => b.memberId === memberId);
 }
 
-module.exports = { createBooking, listBookings, upcomingFor, BookingError, _bookings: bookings };
+module.exports = { createBooking, listAll, listBookings, upcomingFor, BookingError, _bookings: bookings };
