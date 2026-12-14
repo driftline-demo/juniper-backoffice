@@ -26,5 +26,8 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-if (require.main === module) server.listen(process.env.PORT || 3000);
+if (require.main === module) {
+  server.listen(process.env.PORT || 3000);
+  require('./jobs').startReminderJob(); // 18:00 reminder e-mails
+}
 module.exports = server;
