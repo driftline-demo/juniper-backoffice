@@ -4,6 +4,7 @@ module.exports = {
   OPENING_HOUR: 8,
   CLOSING_HOUR: 20,
   MAX_UPCOMING_BOOKINGS: 3,
-  // Members can cancel free of charge until 24 hours before the start.
-  CANCELLATION_WINDOW_HOURS: 24,
+  MAX_DURATION_HOURS: 4,
+  // Members can cancel free of charge until 12 hours before the start.
+  CANCELLATION_WINDOW_HOURS: 12,
 };
