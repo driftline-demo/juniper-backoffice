@@ -1,5 +1,6 @@
 const http = require('http');
 const { createBooking, listBookings, BookingError } = require('./bookings');
+const { cancelBooking } = require('./cancel');
 
 function send(res, status, body) {
   res.writeHead(status, { 'Content-Type': 'application/json' });
@@ -16,6 +17,8 @@ const server = http.createServer(async (req, res) => {
       for await (const chunk of req) raw += chunk;
       return send(res, 201, createBooking({ ...JSON.parse(raw), memberId }));
     }
+    const cancel = req.method === 'DELETE' && req.url.match(/^\/bookings\/(\w+)$/);
+    if (cancel) return send(res, 200, cancelBooking(memberId, cancel[1]));
     return send(res, 404, { error: 'Not found' });
   } catch (e) {
     if (e instanceof BookingError) return send(res, e.status, { error: e.message });
